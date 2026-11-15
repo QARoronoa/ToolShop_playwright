@@ -8,6 +8,7 @@ class FicheProduitPage(BasePage):
     #locators
         self.bouton_ajouter_panier = self.page.get_by_role("button", name="Ajouter au panier ")
         self.toast_produit_ajouter = self.page.locator("#toast-container")
+
     #methodes
 
     def cliquer_sur_bouton_ajouter_panier(self):
