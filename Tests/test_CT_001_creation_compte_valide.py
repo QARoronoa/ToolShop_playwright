@@ -35,7 +35,7 @@ def test_creation_dun_compte_valide(setup, formulaire_creation_compte):
 
     with allure.step('redirection vers la page connexion'):
         register_page.verifier_que_le_bouton_register_est_visible()
-        time.sleep(7)
+
 
 
 
