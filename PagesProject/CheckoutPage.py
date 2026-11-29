@@ -11,6 +11,7 @@ class CheckoutPage(BasePage):
         self.champ_quantite_produit = self.page.locator('input[data-test="product-quantity"]')
         self.bouton_suppression_produit = self.page.locator(".btn-danger")
         self.message_panier_vide = self.page.locator(".ng-star-inserted p", has_text="Le panier est vide. Rien à afficher.")
+        self.prix_panier = self.page.locator("span[data-test='product-price']")
 
     #methodes
 
@@ -28,3 +29,6 @@ class CheckoutPage(BasePage):
 
     def verifier_la_presence_du_message_panier_vide(self):
         expect(self.message_panier_vide).to_have_text("Le panier est vide. Rien à afficher.")
+
+    def verifier_prix_article(self,prix_attendu):
+        expect(self.prix_panier).to_have_text(prix_attendu)
