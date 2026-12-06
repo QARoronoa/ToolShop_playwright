@@ -17,6 +17,8 @@ class HomePage(BasePage):
         self.prix_article = self.page.locator('span[data-test="product-price"]')
         self.bouton_accueil = self.page.get_by_role("link", name="Accueil")
         self.bouton_panier = self.page.locator('a[aria-label="cart"]')
+        self.menu_user = self.page.locator("#menu")
+        self.menu_favoris = self.page.get_by_role("link", name="Mes favoris")
 
     #methodes
 
@@ -67,4 +69,10 @@ class HomePage(BasePage):
 
     def cliquer_sur_le_bouton_panier(self):
         self.cliquer_sur_un_element(self.bouton_panier)
+
+    def ouvrir_menu_user(self):
+        self.cliquer_sur_un_element(self.menu_user)
+
+    def ouvrir_page_favoris(self):
+        self.cliquer_sur_un_element(self.menu_favoris)
 
