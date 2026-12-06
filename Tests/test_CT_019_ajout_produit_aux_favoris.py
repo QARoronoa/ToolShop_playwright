@@ -36,4 +36,3 @@ def test_Ajout_d_un_produit_aux_favoris(setup, credentials_user):
 
 
 
-
