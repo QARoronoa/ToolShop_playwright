@@ -1,8 +1,10 @@
 import json
 
+import allure
 import pytest
 from playwright.sync_api import Page
 from Data.register_data import register
+from PagesProject.FicheProduitPage import FicheProduitPage
 from PagesProject.HomePage import HomePage
 from PagesProject.LoginPage import LoginPage
 from PagesProject.RegisterPage import RegisterPage
@@ -33,6 +35,24 @@ def nouvel_utilisateur(setup, formulaire_creation_compte):
     register_page.remplir_formulaire(**formulaire_creation_compte)
     register_page.cliquer_sur_le_bouton_register()
     return formulaire_creation_compte
+
+@pytest.fixture
+def produit_ajoute_aux_favoris(setup, credentials_user):
+    home_page = HomePage(setup)
+    login_page = LoginPage(setup)
+    fiche_produit = FicheProduitPage(setup)
+
+    with allure.step("Prérequis : connexion utilisateur"):
+        home_page.cliquer_sur_se_connecter()
+        login_page.remplir_les_credentials(credentials_user["email"],credentials_user["password"])
+        login_page.cliquer_sur_bouton_connexion()
+        home_page.cliquer_sur_le_bouton_accueil()
+
+    with allure.step("Prérequis : ajout d'un produit aux favoris"):
+        home_page.ouvrir_fiche_produit("Thor Hammer")
+        fiche_produit.cliquer_sur_ajouter_aux_favoris()
+
+    return "Thor Hammer"
 
 @pytest.fixture
 def credentials_user():
